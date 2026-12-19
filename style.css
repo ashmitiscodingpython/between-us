@@ -35,17 +35,18 @@ body {
 }
 
 .magnifying-glass {
-    position: absolute;
+    position: fixed;
     top: 0;
     left: 0;
     width: 100px;
     height: 100px;
-    background-color: rgba(173, 216, 230, 0.35);
+    background-color: rgba(173, 216, 230, 0.626);
     border-radius: 50%;
     border: 10px solid rgba(5, 210, 229, 0.496);
     box-sizing: border-box;
     box-shadow: inset 0 0 15px rgba(255, 255, 255, 0.8);
     z-index: 10;
+    cursor: none;
 }
 
 .magnifying-glass::after {
@@ -55,7 +56,7 @@ body {
     left: 69px;
     width: 12px;
     height: 70px;
-    background: rgba(5, 210, 229, 1);
+    background: rgba(5, 210, 229, 0.496);
     border-radius: 50%;
     border-radius: 6px;
     transform: rotate(-45deg);
@@ -70,6 +71,11 @@ body {
     background-size: 25px;
     background-repeat: no-repeat;
     background-position: center;
+    transition: background-size 0.3s;
+}
+
+.object.big {
+    background-size: 80px;
 }
 
 #website {
