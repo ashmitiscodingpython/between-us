@@ -67,7 +67,6 @@ body {
     position: relative;
     width: 80px;
     height: 80px;
-    background-image: url("/candy.webp");
     background-size: 25px;
     background-repeat: no-repeat;
     background-position: center;
@@ -75,30 +74,122 @@ body {
 }
 
 .object.big {
-    background-size: 80px;
+    background-size: 70px;
 }
 
 #website {
     top: 40px;
     left: 40px;
+    background-image: url("/website.png");
 }
 
 #drawing {
     top: 160px;
     left: 40px;
+    background-image: url("/drawing.png");
 }
 
 #map {
     top: 160px;
     left: 310px;
+    background-image: url("/map.png");
 }
 
 #list {
     top: 40px;
     left: 560px;
+    background-image: url("/list.png");
 }
 
 #song {
     top: -200px;
     left: 400px;
+    background-image: url("/song.png");
+}
+
+.stage,
+.drawer {
+    transition: transform 0.6s;
+}
+
+#website-drawer {
+    top: 8px;
+    left: 50%;
+    width: 460px;
+    height: 180px;
+    margin-left: -230px;
+}
+
+.stage.open-website #website-drawer {
+    transform: translateY(-100%);
+}
+
+.stage.open-website {
+    transform: translateY(100px);
+}
+
+#song-drawer {
+    bottom: 8px;
+    left: 50%;
+    width: 460px;
+    height: 180px;
+    margin-left: -230px;
+}
+
+.stage.open-song #song-drawer {
+    transform: translateY(100%);
+}
+
+.stage.open-song {
+    transform: translateY(-100px);
+}
+
+#map-drawer {
+    bottom: 8px;
+    top: 50%;
+    left: 50%;
+    width: 460px;
+    height: 180px;
+    margin: -150px 0 0 -210px;
+    transform: scale(0);
+    z-index: 2;
+}
+
+.stage.open-map #map-drawer {
+    transform: scale(1);
+}
+
+#drawing-drawer {
+    top: 75px;
+    left: 75%;
+    width: 300px;
+    height: 280px;
+    margin-left: -230px;
+}
+
+.stage.open-drawing #drawing-drawer {
+    transform: translateX(-200%);
+    width: 500px;
+    left: 100%;
+}
+
+.stage.open-drawing {
+    transform: translateX(300px);
+}
+
+#list-drawer {
+    top: 20px;
+    right: 50%;
+    width: 300px;
+    height: 370px;
+    margin-left: -230px;
+}
+
+.stage.open-list #list-drawer {
+    transform: translateX(200%);
+    left: 50%
+}
+
+.stage.open-list {
+    transform: translateX(-300px);
 }
