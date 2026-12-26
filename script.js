@@ -46,12 +46,22 @@ document.addEventListener("mousemove", (event) => {
         });
     }
 
-    if (!clicked) {
+    if (clicked) {
         const opened_ = [...stage.classList].find(
             className => className.startsWith("open-")
         );
-        const opened = opened_?.substring(5);
-        magnifyingGlass.style.left = getComputedStyle(document.getElementById(opened)).left;
-        magnifyingGlass.style.top = getComputedStyle(document.getElementById(opened)).top;
+        const o = [...stage.classList].some(
+            className => className.startsWith("open-")
+        );
+        if (opened_) {
+            magnifyingGlass.style.left = "40px";
+            magnifyingGlass.style.top = "40px";
+        }
     }
 });
+
+dl = document.getElementById("drawing-link");
+console.log(dl);
+dl.addEventListener("click", (event) => {
+    window.open("https://cdn.hackclub.com/01a2927f-10b8-71ca-84ba-091035fe5281/NEO.png", "_blank")
+})
